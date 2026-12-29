@@ -96,9 +96,9 @@ export const GetPerformanceStatusSchema = z.object({
 });
 
 // Validation function
-export function validateInput(schema: z.ZodSchema<any>, input: any, toolName: string): any {
+export function validateInput<T extends z.ZodType>(schema: T, input: unknown, toolName: string): z.output<T> {
   try {
-    return schema.parse(input);
+    return z.parse(schema, input);
   } catch (error) {
     if (error instanceof z.ZodError) {
       const errorMessages = error.issues.map(e => `${e.path.join('.')}: ${e.message}`).join(', ');
